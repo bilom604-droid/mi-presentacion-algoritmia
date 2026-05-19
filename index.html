@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Estructuras Lógicas - Rodrigo Chávez</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700&family=Poppins:wght@300;400;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/theme/black.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/monokai.min.css">
+
+    <style>
+/* 1. CONFIGURACIÓN DE TEMA PREMIUM */
+:root {
+  --neon-green: #00ff41;
+  --dark-bg: #050505;
+  --panel-bg: rgba(15, 15, 15, 0.9);
+  --glass-border: rgba(0, 255, 65, 0.3);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--dark-bg);
+  margin: 0;
+  overflow: hidden;
+}
+
+/* 2. DISEÑO DE DIAPOSITIVA (1280x720) */
+.slide-container {
+  align-items: center;
+  background-color: var(--dark-bg);
+  display: flex;
+  flex-direction: column;
+  font-family: 'Poppins', sans-serif;
+  height: 720px;
+  justify-content: center;
+  padding: 50px;
+  position: relative;
+  width: 1280px;
+  /* Efecto de Rejilla de Fondo */
+  background-image: 
+    linear-gradient(var(--glass-border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--glass-border) 1px, transparent 1px);
+  background-size: 60px 60px;
+}
+
+/* 3. TYPOGRAPHY */
+.slide-title {
+  color: var(--neon-green);
+  font-family: 'Poppins', sans-serif;
+  font-size: 50px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 30px;
+  text-align: left;
+  text-transform: uppercase;
+  width: 100%;
+  text-shadow: 0 0 20px rgba(0, 255, 65, 0.4);
+}
+
+.content-area {
+  display: flex;
+  flex-direction: row;
+  flex-grow: 1;
+  gap: 30px;
+  width: 100%;
+  align-items: center;
+}
+
+/* 4. COMPONENTES INTERACTIVOS */
+.image-frame {
+  background: #ffffff; /* Contenedor blanco para resaltar trazos de Paint */
+  border: 3px solid var(--neon-green);
+  border-radius: 12px;
+  box-shadow: 0 0 30px rgba(0, 255, 65, 0.1);
+  flex: 1;
+  height: 450px;
+  overflow: hidden;
+  transition: all 0.4s ease;
+}
+
+.image-frame:hover {
+  transform: scale(1.03) rotate(1deg);
+  box-shadow: 0 0 50px var(--neon-green);
+}
+
+.image-frame img {
+  height: 100%;
+  object-fit: contain;
+  width: 100%;
+}
+
+.code-block {
+  background: var(--panel-bg);
+  border-left: 6px solid var(--neon-green);
+  border-radius: 8px;
+  flex: 1;
+  padding: 20px;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.code-block:hover {
+  background: rgba(0, 255, 65, 0.05);
+  border-left-width: 12px;
+}
+
+.code-block pre {
+  margin: 0;
+}
+
+.code-block code {
+  color: #e0e0e0;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+/* 5. TARJETAS DE HERRAMIENTAS */
+.tool-grid {
+  display: flex;
+  gap: 20px;
+  width: 100%;
+}
+
+.tool-card {
+  background: var(--panel-bg);
+  border: 1px solid #222;
+  border-radius: 15px;
+  flex: 1;
+  padding: 30px;
+  text-align: center;
+  transition: 0.3s;
+}
+
+.tool-card:hover {
+  border-color: var(--neon-green);
+  transform: translateY(-10px);
+  box-shadow: 0 10px 30px rgba(0, 255, 65, 0.2);
+}
+
+.tool-card i {
+  color: var(--neon-green);
+  font-size: 60px;
+  margin-bottom: 20px;
+}
+
+/* 6. FOOTER INFO */
+.footer-info {
+  bottom: 20px;
+  color: #555;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 14px;
+  left: 50px;
+  position: absolute;
+}
+
+.accent { color: var(--neon-green); }
+    </style>
+</head>
+<body>
+
+<div class="reveal">
+    <div class="slides">
+
+        <section>
+            <div class="slide-container" style="background-image: radial-gradient(circle, #111 0%, #000 100%);">
+                <div style="border: 4px solid var(--neon-green); padding: 50px; text-align: center;">
+                    <h1 style="color: white; font-size: 80px; margin: 0;">LOGIC <span class="accent">CORE</span></h1>
+                    <div style="height: 3px; background: var(--neon-green); margin: 20px 0;"></div>
+                    <p style="font-size: 24px; letter-spacing: 8px;">RODRIGO B. CHÁVEZ CRUZ</p>
+                    <p class="accent" style="font-weight: 700; margin-top: 30px;">MARTES, 19 DE MAYO 2026</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="slide-container">
+                <h2 class="slide-title">3 Herramientas Clave</h2>
+                <div class="tool-grid">
+                    <div class="tool-card">
+                        <i class="fa-solid fa-code"></i>
+                        <h3>VS Code</h3>
+                        <p>Entorno profesional para la escritura y depuración de algoritmos.</p>
+                    </div>
+                    <div class="tool-card">
+                        <i class="fa-solid fa-terminal"></i>
+                        <h3>PSeInt</h3>
+                        <p>Software interactivo para validar la lógica del pseudocódigo.</p>
+                    </div>
+                    <div class="tool-card">
+                        <i class="fa-solid fa-draw-polygon"></i>
+                        <h3>ANSI Flow</h3>
+                        <p>Estándar universal de bloques para diagramación de procesos.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="slide-container">
+                <h2 class="slide-title">01. El Algoritmo</h2>
+                <div class="content-area">
+                    <div style="flex: 1.2; text-align: left; font-size: 22px; color: #ccc;">
+                        <p>Es una secuencia ordenada y finita de instrucciones que resuelven un problema específico.</p>
+                        <ul style="list-style: none; padding: 0; margin-top: 40px;">
+                            <li style="margin-bottom: 20px;"><i class="fa-solid fa-bolt accent"></i> <b>Preciso:</b> Orden de ejecución estricto.</li>
+                            <li style="margin-bottom: 20px;"><i class="fa-solid fa-bolt accent"></i> <b>Definido:</b> Resultados consistentes.</li>
+                            <li><i class="fa-solid fa-bolt accent"></i> <b>Finito:</b> Inicio y fin determinados.</li>
+                        </ul>
+                    </div>
+                    <div style="flex: 0.8; background: #111; border-radius: 20px; padding: 40px; text-align: center;">
+                        <i class="fa-solid fa-gears accent" style="font-size: 150px; opacity: 0.6;"></i>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="slide-container">
+                <h2 class="slide-title">Ejer. 1: Área Triángulo</h2>
+                <div class="content-area">
+                    <div class="image-frame">
+                        <img src="imagen1.webp" alt="Diagrama de Flujo 1">
+                    </div>
+                    <div class="code-block">
+                        <pre><code>Algoritmo AreaTriangulo
+    Definir b, h, area Como Real
+    Escribir "Base y Altura:"
+    Leer b, h
+    area <- (b * h) / 2
+    Escribir "El área es: ", area
+FinAlgoritmo</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="slide-container">
+                <h2 class="slide-title">Ejer. 2: Par o Impar</h2>
+                <div class="content-area">
+                    <div class="image-frame">
+                        <img src="imagen.webp" alt="Diagrama de Flujo 2">
+                    </div>
+                    <div class="code-block">
+                        <pre><code>Algoritmo ParOImpar
+    Definir n Como Entero
+    Escribir "Ingrese número:"
+    Leer n
+    Si n MOD 2 = 0 Entonces
+        Escribir "Es PAR"
+    Sino
+        Escribir "Es IMPAR"
+    FinSi
+FinAlgoritmo</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="slide-container">
+                <h2 class="slide-title">Ejer. 3: Mayor de Tres</h2>
+                <div class="content-area">
+                    <div class="image-frame">
+                        <img src="imagen3.webp" alt="Diagrama de Flujo 3">
+                    </div>
+                    <div class="code-block">
+                        <pre><code>Algoritmo MayorDeTres
+    Definir n1, n2, n3 Como Real
+    Leer n1, n2, n3
+    Si n1 >= n2 Y n1 >= n3 Entonces
+        Escribir "Mayor: ", n1
+    Sino
+        Si n2 >= n3 Entonces
+            Escribir "Mayor: ", n2
+        Sino
+            Escribir "Mayor: ", n3
+        FinSi
+    FinSi
+FinAlgoritmo</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="slide-container">
+                <h2 class="slide-title">Ejer. 4: Tabla Multiplicar</h2>
+                <div class="content-area">
+                    <div class="image-frame">
+                        <img src="imagen4.webp" alt="Diagrama de Flujo 4">
+                    </div>
+                    <div class="code-block">
+                        <pre><code>Algoritmo TablaMultiplicar
+    Definir t, i Como Entero
+    Leer t
+    Para i <- 1 Hasta 10 Hacer
+        Escribir t, "x", i, "=", t*i
+    FinPara
+FinAlgoritmo</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="slide-container">
+                <h2 class="slide-title">Ejer. 5: Factorial de N</h2>
+                <div class="content-area">
+                    <div class="image-frame">
+                        <img src="imagen5.webp" alt="Diagrama de Flujo 5">
+                    </div>
+                    <div class="code-block">
+                        <pre><code>Algoritmo CalcularFactorial
+    Definir n, i, fact Como Entero
+    Leer n; fact <- 1
+    Para i <- 1 Hasta n Hacer
+        fact <- fact * i
+    FinPara
+    Escribir "Factorial: ", fact
+FinAlgoritmo</code></pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <div class="slide-container">
+                <h2 class="slide-title">Conclusión Estructural</h2>
+                <div class="code-block" style="width: 100%;">
+                    <pre><code>Algoritmo ResumenLógica
+    Escribir "Módulo de Desarrollo Finalizado"
+    Escribir "Estructuras Implementadas:"
+    Escribir ">> Secuenciales (Triángulo)"
+    Escribir ">> Condicionales (Par/Impar)"
+    Escribir ">> Bucles (Tabla/Factorial)"
+    Escribir "Estado del Sistema: OPTIMIZADO"
+    Escribir "Desarrollador: Rodrigo Chávez"
+FinAlgoritmo</code></pre>
+                </div>
+            </div>
+        </section>
+
+        <section data-background-color="#00ff41">
+            <div class="slide-container" style="background: var(--neon-green);">
+                <h1 style="color: black !important; font-size: 100px; margin: 0;">TERMINATED_</h1>
+                <p style="color: black; font-weight: 800; font-size: 30px;">RODRIGO BENJAMÍN CHÁVEZ CRUZ</p>
+                <div style="background: black; color: var(--neon-green); padding: 15px 40px; border-radius: 5px; margin-top: 30px; font-family: 'JetBrains Mono'; font-weight: bold;">
+                    LOGIC_OVERRIDE_COMPLETE
+                </div>
+            </div>
+        </section>
+
+    </div>
+</div>
+
+<div class="footer-info">
+    <span class="accent">//</span> Rodrigo Chávez <span class="accent">|</span> 19.05.2026
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/reveal.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/reveal.js/4.5.0/plugin/highlight/highlight.min.js"></script>
+<script>
+    Reveal.initialize({
+        hash: true,
+        center: true,
+        controls: true,
+        progress: true,
+        transition: 'convex', // Transición 3D interactiva
+        plugins: [ RevealHighlight ]
+    });
+</script>
+</body>
+</html>
